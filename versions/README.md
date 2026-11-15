@@ -4,6 +4,7 @@ Chaque binaire est conserve sans ecrasement. Les controles cibles ne prouvent pa
 
 | Version | ROM | Validation | Changements | SHA-256 |
 | --- | --- | --- | --- | --- |
+| v0332 | [Telecharger](v0332-1969714b/gaw-megadrive-v0332.bin) | development_targeted_checks | Ajout espagnol traduit depuis anglais : dialogues, introduction, menus, HUD, equipements, generique, 3 drapeaux. 2 Mo ; campagnes FR PAL/NTSC et controles ES passes ; campagne ES complete et console a valider. | `1969714be9341688c0dd446b8e973f6415f4bb8a1e7ffa3195326ef21ddb701b` |
 | v0331 | [Telecharger](v0331-070fa1a7/gaw-megadrive-v0331.bin) | development_targeted_checks | Selection graphique FR/EN par drapeaux et cadre dore ; 2 Mo ; controles de selection PAL/NTSC et recompilation passes. | `070fa1a7841b45ac20110ccad49a72c6615abe01b17d813c6364ba5ec63ffb70` |
 | v0330 | [Telecharger](v0330-bb338e9d/gaw-megadrive-v0330.bin) | development_targeted_checks | Correction OES vers YES dans la confirmation commune sauvegarde/soins/enseignements ; controles FR/EN PAL/NTSC ; 2 Mo. | `bb338e9d9cd4d775e2222530734720df2faa6c50848986e0ee3045d960196284` |
 | v0329 | [Telecharger](v0329-5a938362/gaw-megadrive-v0329.bin) | development_targeted_checks | Choix FR/EN officiel apres splash ; 2 Mo ; sauvegardes compatibles ; campagnes FR PAL/NTSC et controles bilingues passes. Campagne EN complete et console V329 a valider. | `5a9383622b810d2b25de371fee5ddeb3d56424c6c7e0123d0397fb742307e899` |

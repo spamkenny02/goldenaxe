@@ -16,7 +16,7 @@ def inputs(kind):
  return rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--language',choices=['fr','en']);p.add_argument('--rom',required=True);p.add_argument('--out',required=True);p.add_argument('--offset-ntsc',type=int,default=0);p.add_argument('--offset-pal',type=int,default=0);p.add_argument('--trace-label',default='konami-boot-on01');a=p.parse_args();rom=ROOT/a.rom;out=ROOT/a.out;out.mkdir();results=[];sy=symbols(ROOT/'megadrive/out/release/symbol.txt')
+ p=argparse.ArgumentParser();p.add_argument('--language',choices=['fr','en','es']);p.add_argument('--rom',required=True);p.add_argument('--out',required=True);p.add_argument('--offset-ntsc',type=int,default=0);p.add_argument('--offset-pal',type=int,default=0);p.add_argument('--trace-label',default='konami-boot-on01');a=p.parse_args();rom=ROOT/a.rom;out=ROOT/a.out;out.mkdir();results=[];sy=symbols(ROOT/'megadrive/out/release/symbol.txt')
  for region in ['ntsc','pal']:
   offset=a.offset_pal if region=='pal' else a.offset_ntsc
   for kind in ['both','life','gold','off','wrong','held']:
@@ -31,7 +31,7 @@ def main():
     if f in [790,920,1000,1080,1150,1300,4000]:states[f]=state.copy()
     key=tuple(state.values())
     if key!=last:events.append(dict(frame=f,**state));last=key
-   run(rom,4000+offset,folder,{n+offset for n in [790,1000,1080,1150,1300,4000]},[(f+offset,t+offset,b) for f,t,b in inputs(kind)]+([(500,505,8)]+([(400,405,5)]if a.language=='en'else[])if a.language else[]),skip_intro=False,ram_observer=observe,core_options={'genesis_plus_gx_region_detect':'pal' if region=='pal' else 'auto'})
+   run(rom,4000+offset,folder,{n+offset for n in [790,1000,1080,1150,1300,4000]},[(f+offset,t+offset,b) for f,t,b in inputs(kind)]+([(500,505,8)]+([(400,405,5)]if a.language=='en'else[(400,405,5),(450,455,5)]if a.language=='es'else[])if a.language else[]),skip_intro=False,ram_observer=observe,core_options={'genesis_plus_gx_region_detect':'pal' if region=='pal' else 'auto'})
    expected=(kind in ['both','life'],kind in ['both','gold']);final=states[4000]
    assert not audio_errors and (final['life'],final['gold'])==expected
    if kind in ['wrong','held']:assert final['activations']==0

@@ -18,12 +18,13 @@ def symbols(sdk,elf):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--elf',type=Path,required=True);p.add_argument('--english-elf',type=Path,required=True);p.add_argument('--sdk-bin',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--spanish',action='store_true');p.add_argument('--elf',type=Path,required=True);p.add_argument('--english-elf',type=Path,required=True);p.add_argument('--sdk-bin',type=Path,required=True);a=p.parse_args()
     old=symbols(a.sdk_bin,a.elf);english=symbols(a.sdk_bin,a.english_elf)
     raw=(ROOT/'versions/v0328-368c003f/gaw-megadrive-v0328.bin').read_bytes()
     tmp=a.english_elf.with_suffix('.raw.bin')
     subprocess.run([str(a.sdk_bin/'objcopy.exe'),'-O','binary',str(a.english_elf),str(tmp)],check=True)
     en=tmp.read_bytes();origin=min(x['address'] for x in english.values() if 0<x['address']<0x200000)
+    spanish=set(json.loads((ROOT/'megadrive/languages/es/manifest.json').read_text(encoding='utf8'))['symbols']) if a.spanish else set()
     changes=[];missing=[]
     for name,e in english.items():
         if not name.startswith('EN_'):continue
@@ -40,13 +41,13 @@ def main():
                 m=re.search(r'const\s+u8\s+'+re.escape(name)+r'\[\]\s*=\s*\{([^}]+)\}',file.read_text(errors='replace'))
                 if m:
                     value=bytes(int(x,16)for x in re.findall(r'0x([0-9a-fA-F]{2})',m[1]))
-                    if len(value)>=3 and value!=b:
+                    if len(value)>=3 and (value!=b or name in spanish):
                         matches=[x.start()for x in re.finditer(re.escape(value),raw)]
                         for n,at in enumerate(matches):
                             changes.append(dict(name=name+'_alias'+str(n),address=at,size=len(value),english_size=e['size'],english_symbol='EN_'+name))
                     break
             continue
-        if b!=raw[o['address']:o['address']+o['size']]:
+        if b!=raw[o['address']:o['address']+o['size']] or name in spanish:
             changes.append(dict(name=name,address=o['address'],size=o['size'],english_size=e['size'],english_symbol='EN_'+name))
     # This UI string is native C rather than a ROM-derived named resource.
     positions=[m.start() for m in re.finditer(re.escape(b'OUI\xffNON\0'),raw)]
@@ -59,6 +60,7 @@ def main():
         m=re.match(r'^\s*([0-9a-f]+):\s+((?:[0-9a-f]{4}\s+)+)\s*(.*)$',line)
         if not m:continue
         at=int(m[1],16);code=bytes.fromhex(m[2]);asm=m[3]
+        if at==0x17802:continue # screen_spell_multiply_tstates-32, not game-over text.
         function=next((n for lo,hi,n in functions if lo<=at<hi),None)
         if not function:continue
         op=int.from_bytes(code[:2],'big');top=op>>12;positions=[]
@@ -69,7 +71,7 @@ def main():
                 # address. This build has no direct global pointer assignment
                 # to a localized resource; retain these scalar RAM stores.
                 if not ((op>>6)&7==7 and (op>>9)&7==1):positions=[2]
-        elif op==0x4879 or op&0xf1ff==0x41f9:positions=[2]
+        elif op==0x4879 or op&0xf1ff in [0x41f9,0xd1fc]:positions=[2]
         elif op>>12==0 and (op>>6)&3==2 and op&0xff00 in [0x0000,0x0200,0x0400,0x0600,0x0a00,0x0c00]:positions=[2]
         hits=[]
         for pos in positions:
@@ -88,6 +90,18 @@ def main():
         hooks.append(dict(address=at,before=code.hex(),asm=asm,function=function,replacements=hits))
         used.update(x['name'] for x in hits)
     assert not short,short
+    # This indexed icon base was folded backwards by 27*128 bytes. It is
+    # not a substring of the unrelated dialogue pool occupying that address.
+    for h in hooks:
+        if h['address']==0x2aa46:
+            h['replacements']=[dict(byte_offset=2,symbol='EN_merchant_extra_icons',offset=-27*128,name='merchant_extra_icons_indexed_base')]
+    # LTO folded the inventory text base minus the original SMS pointer origin.
+    for at in [0x1e206,0x1e27a]:
+        code=raw[at:at+6];assert code.hex()=='d9fc000c80cf'
+        hooks.append(dict(address=at,before=code.hex(),function='show_inventory',asm='localized inventory string base minus SMS pointer origin',replacements=[dict(byte_offset=2,symbol='EN_inventory_equipment_words',offset=-0xbe3c,name='inventory_equipment_words_pointer_origin')]))
+    # The game-over font copy also ends at the next, unrelated constant.
+    code=raw[0x12ff0:0x12ff6];assert code.hex()=='203c000d4650'
+    hooks.append(dict(address=0x12ff0,before=code.hex(),function='death_menu',asm='localized game-over font copy bound',replacements=[dict(byte_offset=2,symbol='EN_world_gameover_font',offset=104,name='world_gameover_font_end')]))
     # These immediate pointers terminate a 32-byte font copy. In the original
     # link, the next text array shares that address; it is not its source.
     for h in hooks:

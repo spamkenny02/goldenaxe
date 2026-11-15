@@ -35,8 +35,9 @@ static void rect(u16 p,u16 x,u16 y,u16 w,u16 h,u16 value){u16 i,j;for(j=0;j<h;j+
 static const char*localized(const char*s){
  static const char*const fr[]={"- OPTIONS SECRETES -","CODE KONAMI ACTIVE","HAUT/BAS : CHOISIR","A/C : CHANGER  START : VALIDER","OPTIONS POUR CETTE SESSION","VIE INFINIE","ARGENT INFINI","OUI","NON"};
  static const char*const en[]={"- SECRET OPTIONS -","KONAMI CODE ACTIVE","UP/DOWN : SELECT","A/C : CHANGE  START : ACCEPT","OPTIONS FOR THIS SESSION","INFINITE LIFE","INFINITE MONEY","ON","OFF"};
+ static const char*const es[]={"- OPCIONES SECRETAS -","CODIGO KONAMI ACTIVO","ARRIBA/ABAJO : ELEGIR","A/C : CAMBIAR  START : LISTO","OPCIONES DE ESTA SESION","VIDA INFINITA","DINERO INFINITO","SI","NO"};
  u16 i,n;if(!B(0xffe4c8))return s;
- for(i=0;i<9;i++){n=0;while(s[n]&&s[n]==fr[i][n])n++;if(!s[n]&&!fr[i][n])return en[i];}
+ for(i=0;i<9;i++){n=0;while(s[n]&&s[n]==fr[i][n])n++;if(!s[n]&&!fr[i][n])return B(0xffe4c8)==2?es[i]:en[i];}
  return s;
 }
 #endif

@@ -1,3 +1,40 @@
+# V332 — français / anglais / espagnol
+
+La livraison courante ajoute une traduction espagnole faite à partir des textes
+anglais officiels. Le sélecteur propose trois drapeaux. `BUILD_BILINGUAL.ps1`
+garde son nom historique et produit `dist/gaw-megadrive-v0332.bin`, de 2 Mo.
+SHA-256 : `1969714be9341688c0dd446b8e973f6415f4bb8a1e7ffa3195326ef21ddb701b`.
+
+La commande de compilation est inchangée :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File BUILD_BILINGUAL.ps1 -Sgdk C:/dev/sgdk -Python C:/chemin/python.exe
+```
+
+La chaîne régénère les ressources espagnoles à partir de
+`megadrive/languages/es/translations.json` et `cinematics.json`, puis recompile
+le moteur, les ressources des trois langues et leurs correctifs. Les accents
+sont encodés dans des emplacements de glyphes réservés à l'espagnol ; les polices
+française et anglaise sont conservées. La table ROM contient trois pointeurs
+par entrée, mais une seule table de pointeurs sélectionnés est allouée en RAM.
+Langue : octet CPU `0xFFE4C8` : 0 FR, 1 EN, 2 ES. Format SRAM inchangé.
+
+Pour modifier la traduction, éditer les JSON UTF-8 puis lancer :
+
+```powershell
+python tools/generate_spanish_assets.py
+python tools/build_bilingual_candidate.py --out validation/essai-espagnol --sdk-bin C:/dev/sgdk/bin
+```
+
+Cette commande produit une ROM privée ; la commande de livraison vérifie
+l'empreinte figée V332 et refuse une modification non versionnée.
+Les scripts de régression et les limites des preuves figurent dans le
+[rapport V332](reports/spanish-v0332-2026-11-15/README.md).
+Le lecteur portable sélectionne le français pour ses routes enregistrées.
+Les anciennes procédures ci-dessous concernent les versions historiques.
+
+---
+
 # V331 — sélection par drapeaux
 
 `BUILD_BILINGUAL.ps1` produit `dist/gaw-megadrive-v0331.bin`, toujours 2 Mo.

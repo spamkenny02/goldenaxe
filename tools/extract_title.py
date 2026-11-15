@@ -1,7 +1,6 @@
 """Reference implementation of Z80 032A, 0BD3 and 0BFE; title assets from bank 7."""
 import json
 from pathlib import Path
-from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 
 def rle_planes(src,pos,dst,start,stride):
@@ -40,6 +39,7 @@ def map_decode(src,pos):
     return pos,output,scratch
 
 def main():
+    from PIL import Image
     from title_loading_cost import title_cost
     rom=(ROOT/'input/original.sms').read_bytes()
     bank=rom[7*0x4000:8*0x4000]

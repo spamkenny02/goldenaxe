@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "md_sha256": "1969714be9341688c0dd446b8e973f6415f4bb8a1e7ffa3195326ef21ddb701b",
+  "fixture_rom_sha256": "4165ed139299e12068a5d616724418f6e7e8442d58eb083078df6180431eb177",
+  "cases": [
+    {
+      "passed": true,
+      "region": "ntsc",
+      "language": "fr",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "ntsc",
+      "language": "en",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "ntsc",
+      "language": "es",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "pal",
+      "language": "fr",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "pal",
+      "language": "en",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "pal",
+      "language": "es",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    }
+  ],
+  "scope": "UI fixture ROM calls the actual save service from the inventory action. Original font setup, shared confirmation, Down/Up selection and Yes acceptance execute normally. Not a natural walk to the NPC; no RAM font or tilemap injection."
+}

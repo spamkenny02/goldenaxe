@@ -3,6 +3,19 @@
 Reconstruction de la ROM Master System fournie, puis portage de sa logique
 Z80 en code natif 68000 avec SGDK. La fidélité précède les améliorations.
 
+**V332 — ajout de l'espagnol, traduit à partir de l'anglais.**
+Trois drapeaux permettent de choisir français, anglais officiel ou espagnol.
+Directions pour choisir, A ou Start pour confirmer ; français par défaut.
+La traduction couvre 189 entrées de messages/dialogues, ainsi que l'introduction,
+le générique, les menus, les équipements, le HUD et le panneau Konami.
+Les dialogues espagnols disposent de leurs accents et signes inversés ; les
+petites interfaces en majuscules utilisent les caractères de leur police rétro.
+Toujours **2 Mo**, même format de sauvegarde.
+[Rapport V332 et commandes de test](reports/spanish-v0332-2026-11-15/README.md).
+Les campagnes françaises PAL/NTSC atteignent la fin ; les parcours anglais et
+espagnol testés atteignent quatre cristaux. Leurs campagnes complètes et le
+fonctionnement de la V332 sur console restent à valider.
+
 **V331 — sélection graphique de langue, 15 novembre 2026.**
 Deux drapeaux, français et britannique, remplacent les choix textuels.
 Un cadre doré indique la sélection. Directions pour choisir, A ou Start pour
@@ -23,8 +36,8 @@ Les textes anglais proviennent de la ROM Master System officielle fournie.
 La ROM reste à **2 Mo** et le format des sauvegardes est conservé.
 
 [Compiler et déboguer](BUILD_AND_DEBUG.md) · [Détails et limites de validation V329](reports/bilingual-v0329-2026-11-15/README.md).
-Utiliser **BUILD_BILINGUAL.ps1** pour la V331 ; **BUILD_FINAL.ps1** reconstruit
-la V328 française, validée sur le flashkit de l'utilisateur. La V331 attend
+Utiliser **BUILD_BILINGUAL.ps1** pour la V332 ; **BUILD_FINAL.ps1** reconstruit
+la V328 française, validée sur le flashkit de l'utilisateur. La V332 attend
 encore sa confirmation sur console. Les campagnes françaises PAL/NTSC sont
 rejouées ; la campagne anglaise complète reste à valider, car les durées des
 dialogues désynchronisent les anciennes entrées enregistrées en français.
@@ -37,14 +50,14 @@ Il distingue données extraites, règles du modèle et interactions rejouées ;
 la couverture de tous les PNJ et de toutes les quêtes secondaires reste ouverte.
 
 <!-- ROM-RELEASE:START -->
-**Version courante : v0331 — 2048 Kio.**
+**Version courante : v0332 — 2048 Kio.**
 
-[Télécharger la ROM v0331](versions/v0331-070fa1a7/gaw-megadrive-v0331.bin) · [Toutes les versions](versions/README.md)
+[Télécharger la ROM v0332](versions/v0332-1969714b/gaw-megadrive-v0332.bin) · [Toutes les versions](versions/README.md)
 
 Version de développement ; contrôles ciblés réussis, écarts visuels et validation complète encore ouverts.
 
-SHA-256 : `070fa1a7841b45ac20110ccad49a72c6615abe01b17d813c6364ba5ec63ffb70`
-Checksum Mega Drive : `7F4B`
+SHA-256 : `1969714be9341688c0dd446b8e973f6415f4bb8a1e7ffa3195326ef21ddb701b`
+Checksum Mega Drive : `A632`
 <!-- ROM-RELEASE:END -->
 
 **V328 — noms de sauvegarde et bordures corrigés, toujours 2 Mo.** Les marqueurs
@@ -57,7 +70,7 @@ le 13 novembre 2026**, pour le démarrage, les noms de sauvegarde et les bordure
 [Confirmation matérielle](reports/clean-presentation-v0328-2026-11-13/HARDWARE_ACCEPTANCE.json).
 La V327 démarre sur le
 matériel utilisateur, mais présente les défauts d'affichage documentés.
-Les alias à la racine sont désormais en V331.
+Les alias à la racine sont désormais en V332.
 [Explications, captures et preuves](reports/clean-presentation-v0328-2026-11-13/README.md).
 
 **V327 — diagnostic après analyse de la vidéo console, 2 Mo.** La V326

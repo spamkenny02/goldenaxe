@@ -9,6 +9,13 @@
       "english_symbol": "EN_spell_teacher_portraits_rle"
     },
     {
+      "name": "house_quest_text_index",
+      "address": 918134,
+      "size": 18,
+      "english_size": 18,
+      "english_symbol": "EN_house_quest_text_index"
+    },
+    {
       "name": "intro_bank6",
       "address": 686606,
       "size": 16384,
@@ -219,6 +226,13 @@
       "english_symbol": "EN_fairy_magic_text"
     },
     {
+      "name": "spell_teacher_text_index",
+      "address": 928648,
+      "size": 88,
+      "english_size": 88,
+      "english_symbol": "EN_spell_teacher_text_index"
+    },
+    {
       "name": "gem_labels",
       "address": 317654,
       "size": 180,
@@ -254,6 +268,13 @@
       "english_symbol": "EN_conditional_house_text"
     },
     {
+      "name": "reward_label_index",
+      "address": 317634,
+      "size": 20,
+      "english_size": 20,
+      "english_symbol": "EN_reward_label_index"
+    },
+    {
       "name": "minigame_text",
       "address": 924942,
       "size": 421,
@@ -273,6 +294,13 @@
       "size": 58,
       "english_size": 58,
       "english_symbol": "EN_house_gold_loss_text"
+    },
+    {
+      "name": "conditional_house_offsets",
+      "address": 917142,
+      "size": 18,
+      "english_size": 18,
+      "english_symbol": "EN_conditional_house_offsets"
     },
     {
       "name": "house_gold_gain_text",
@@ -338,6 +366,13 @@
       "english_symbol": "EN_world_gameover_words"
     },
     {
+      "name": "minigame_text_index",
+      "address": 925364,
+      "size": 18,
+      "english_size": 18,
+      "english_symbol": "EN_minigame_text_index"
+    },
+    {
       "name": "merchant_label_5",
       "address": 914808,
       "size": 4,
@@ -364,6 +399,13 @@
       "size": 11048,
       "english_size": 11051,
       "english_symbol": "EN_title_bank7"
+    },
+    {
+      "name": "house_quest_label_index",
+      "address": 918332,
+      "size": 54,
+      "english_size": 54,
+      "english_symbol": "EN_house_quest_label_index"
     },
     {
       "name": "fairy_life_text",
@@ -476,6 +518,13 @@
       "size": 17,
       "english_size": 15,
       "english_symbol": "EN_fairy_life_label"
+    },
+    {
+      "name": "plain_house_dialogues",
+      "address": 924242,
+      "size": 650,
+      "english_size": 650,
+      "english_symbol": "EN_plain_house_dialogues"
     },
     {
       "name": "merchant_label_0",
@@ -767,6 +816,20 @@
       ]
     },
     {
+      "address": 74372,
+      "before": "41f90004d8c2",
+      "asm": "lea 4d8c2 <reward_label_index>,%a0",
+      "function": "show_item_reward_text.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_reward_label_index",
+          "offset": 0,
+          "name": "reward_label_index"
+        }
+      ]
+    },
+    {
       "address": 74378,
       "before": "4bf90004d98a",
       "asm": "lea 4d98a <reward_labels>,%a5",
@@ -832,20 +895,6 @@
           "byte_offset": 2,
           "symbol": "EN_world_gameover_words",
           "offset": 36,
-          "name": "world_gameover_words"
-        }
-      ]
-    },
-    {
-      "address": 96258,
-      "before": "41f9000d4666",
-      "asm": "lea d4666 <world_gameover_words+0xc>,%a0",
-      "function": "animate_world_palette",
-      "replacements": [
-        {
-          "byte_offset": 2,
-          "symbol": "EN_world_gameover_words",
-          "offset": 12,
           "name": "world_gameover_words"
         }
       ]
@@ -1201,6 +1250,48 @@
       ]
     },
     {
+      "address": 171764,
+      "before": "41f9000e2b88",
+      "asm": "lea e2b88 <spell_teacher_text_index>,%a0",
+      "function": "show_spell_teacher_service.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_spell_teacher_text_index",
+          "offset": 0,
+          "name": "spell_teacher_text_index"
+        }
+      ]
+    },
+    {
+      "address": 172196,
+      "before": "41f9000e2b88",
+      "asm": "lea e2b88 <spell_teacher_text_index>,%a0",
+      "function": "show_spell_teacher_service.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_spell_teacher_text_index",
+          "offset": 0,
+          "name": "spell_teacher_text_index"
+        }
+      ]
+    },
+    {
+      "address": 172336,
+      "before": "d1fc000e2b8a",
+      "asm": "addal #928650,%a0",
+      "function": "show_spell_teacher_service.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_spell_teacher_text_index",
+          "offset": 2,
+          "name": "spell_teacher_text_index"
+        }
+      ]
+    },
+    {
       "address": 172346,
       "before": "0680000e1ec6",
       "asm": "addil #925382,%d0",
@@ -1211,6 +1302,20 @@
           "symbol": "EN_spell_teacher_text",
           "offset": 0,
           "name": "spell_teacher_text"
+        }
+      ]
+    },
+    {
+      "address": 172392,
+      "before": "d1fc000e2b8a",
+      "asm": "addal #928650,%a0",
+      "function": "show_spell_teacher_service.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_spell_teacher_text_index",
+          "offset": 2,
+          "name": "spell_teacher_text_index"
         }
       ]
     },
@@ -1306,9 +1411,9 @@
       "replacements": [
         {
           "byte_offset": 2,
-          "symbol": "EN_spell_teacher_text",
-          "offset": 1070,
-          "name": "spell_teacher_text"
+          "symbol": "EN_merchant_extra_icons",
+          "offset": -3456,
+          "name": "merchant_extra_icons_indexed_base"
         }
       ]
     },
@@ -1523,6 +1628,20 @@
       ]
     },
     {
+      "address": 181758,
+      "before": "41f9000e1eb4",
+      "asm": "lea e1eb4 <minigame_text_index>,%a0",
+      "function": "minigame_message",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_minigame_text_index",
+          "offset": 0,
+          "name": "minigame_text_index"
+        }
+      ]
+    },
+    {
       "address": 181774,
       "before": "0680000e1d0e",
       "asm": "addil #924942,%d0",
@@ -1673,6 +1792,20 @@
           "symbol": "EN_minigame_text",
           "offset": 177,
           "name": "minigame_text"
+        }
+      ]
+    },
+    {
+      "address": 184252,
+      "before": "41f9000dfe96",
+      "asm": "lea dfe96 <conditional_house_offsets>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_conditional_house_offsets",
+          "offset": 0,
+          "name": "conditional_house_offsets"
         }
       ]
     },
@@ -1845,6 +1978,20 @@
       ]
     },
     {
+      "address": 189938,
+      "before": "41f9000e033c",
+      "asm": "lea e033c <house_quest_label_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_label_index",
+          "offset": 0,
+          "name": "house_quest_label_index"
+        }
+      ]
+    },
+    {
       "address": 189954,
       "before": "0681000e0288",
       "asm": "addil #918152,%d1",
@@ -1855,6 +2002,34 @@
           "symbol": "EN_house_quest_labels",
           "offset": 0,
           "name": "house_quest_labels"
+        }
+      ]
+    },
+    {
+      "address": 190184,
+      "before": "41f9000e1a52",
+      "asm": "lea e1a52 <plain_house_dialogues>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_plain_house_dialogues",
+          "offset": 0,
+          "name": "plain_house_dialogues"
+        }
+      ]
+    },
+    {
+      "address": 190240,
+      "before": "d1fc000e1a52",
+      "asm": "addal #924242,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_plain_house_dialogues",
+          "offset": 0,
+          "name": "plain_house_dialogues"
         }
       ]
     },
@@ -1943,6 +2118,20 @@
       ]
     },
     {
+      "address": 191886,
+      "before": "41f9000e1a52",
+      "asm": "lea e1a52 <plain_house_dialogues>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_plain_house_dialogues",
+          "offset": 0,
+          "name": "plain_house_dialogues"
+        }
+      ]
+    },
+    {
       "address": 192790,
       "before": "203c000dfefc",
       "asm": "movel #917244,%d0",
@@ -1971,6 +2160,20 @@
       ]
     },
     {
+      "address": 193172,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
+        }
+      ]
+    },
+    {
       "address": 193190,
       "before": "0682000dff7b",
       "asm": "addil #917371,%d2",
@@ -1981,6 +2184,20 @@
           "symbol": "EN_house_quest_text",
           "offset": 0,
           "name": "house_quest_text"
+        }
+      ]
+    },
+    {
+      "address": 193686,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
         }
       ]
     },
@@ -1999,6 +2216,20 @@
       ]
     },
     {
+      "address": 193846,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
+        }
+      ]
+    },
+    {
       "address": 193864,
       "before": "0682000dff7b",
       "asm": "addil #917371,%d2",
@@ -2009,6 +2240,20 @@
           "symbol": "EN_house_quest_text",
           "offset": 0,
           "name": "house_quest_text"
+        }
+      ]
+    },
+    {
+      "address": 194006,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
         }
       ]
     },
@@ -2027,6 +2272,20 @@
       ]
     },
     {
+      "address": 194166,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
+        }
+      ]
+    },
+    {
       "address": 194184,
       "before": "0682000dff7b",
       "asm": "addil #917371,%d2",
@@ -2037,6 +2296,20 @@
           "symbol": "EN_house_quest_text",
           "offset": 0,
           "name": "house_quest_text"
+        }
+      ]
+    },
+    {
+      "address": 194326,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
         }
       ]
     },
@@ -2055,6 +2328,20 @@
       ]
     },
     {
+      "address": 194486,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
+        }
+      ]
+    },
+    {
       "address": 194504,
       "before": "0682000dff7b",
       "asm": "addil #917371,%d2",
@@ -2069,6 +2356,20 @@
       ]
     },
     {
+      "address": 194646,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
+        }
+      ]
+    },
+    {
       "address": 194664,
       "before": "0682000dff7b",
       "asm": "addil #917371,%d2",
@@ -2079,6 +2380,20 @@
           "symbol": "EN_house_quest_text",
           "offset": 0,
           "name": "house_quest_text"
+        }
+      ]
+    },
+    {
+      "address": 194830,
+      "before": "41f9000e0276",
+      "asm": "lea e0276 <house_quest_text_index>,%a0",
+      "function": "check_house_talk.lto_priv.0",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_house_quest_text_index",
+          "offset": 0,
+          "name": "house_quest_text_index"
         }
       ]
     },
@@ -2293,6 +2608,55 @@
       ]
     },
     {
+      "address": 123398,
+      "before": "d9fc000c80cf",
+      "function": "show_inventory",
+      "asm": "localized inventory string base minus SMS pointer origin",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_inventory_equipment_words",
+          "offset": -48700,
+          "name": "inventory_equipment_words_pointer_origin"
+        }
+      ]
+    },
+    {
+      "address": 123514,
+      "before": "d9fc000c80cf",
+      "function": "show_inventory",
+      "asm": "localized inventory string base minus SMS pointer origin",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_inventory_equipment_words",
+          "offset": -48700,
+          "name": "inventory_equipment_words_pointer_origin"
+        }
+      ]
+    },
+    {
+      "address": 77808,
+      "before": "203c000d4650",
+      "function": "death_menu",
+      "asm": "localized game-over font copy bound",
+      "replacements": [
+        {
+          "byte_offset": 2,
+          "symbol": "EN_world_gameover_font",
+          "offset": 104,
+          "name": "world_gameover_font_end"
+        }
+      ]
+    },
+    {
+      "address": 150830,
+      "before": "327c3c363609724f",
+      "english_bytes": "327c3c3636097259",
+      "function": "save_confirm_yes_no",
+      "asm": "localized cached first confirmation character O to Y"
+    },
+    {
       "address": 152448,
       "before": "1d7c004afff5",
       "english_bytes": "1d7c0047fff5",
@@ -2368,13 +2732,6 @@
           "name": "currency_suffix"
         }
       ]
-    },
-    {
-      "address": 150830,
-      "before": "327c3c363609724f",
-      "english_bytes": "327c3c3636097259",
-      "function": "save_confirm_yes_no",
-      "asm": "localized cached first confirmation character O to Y"
     }
   ],
   "minigame_entry": {
@@ -2383,6 +2740,7 @@
     "flags": "l     F"
   },
   "used_resources": [
+    "conditional_house_offsets",
     "conditional_house_text",
     "dialog_font",
     "dialog_widths",
@@ -2399,8 +2757,10 @@
     "healer_paid_prompt",
     "house_gold_gain_text",
     "house_gold_loss_text",
+    "house_quest_label_index",
     "house_quest_labels",
     "house_quest_text",
+    "house_quest_text_index",
     "intro_bank6",
     "inventory_equipment_words",
     "menu_text",
@@ -2417,11 +2777,14 @@
     "minigame_confirm_font",
     "minigame_confirm_words",
     "minigame_text",
+    "minigame_text_index",
     "name_text",
     "native_yes_no_1",
     "opening_text",
     "paid_passage_text",
+    "plain_house_dialogues",
     "plain_house_text",
+    "reward_label_index",
     "reward_labels",
     "save_decline_text",
     "save_done_text",
@@ -2431,6 +2794,7 @@
     "spell_teacher_portraits_map",
     "spell_teacher_portraits_rle",
     "spell_teacher_text",
+    "spell_teacher_text_index",
     "title_bank7",
     "world_gameover_font",
     "world_gameover_words",
@@ -2474,8 +2838,10 @@
     "healer_nodes_count",
     "save_colors",
     "world_music_rooms",
+    "native_yes_no",
     "house_quest_text_pcs",
     "name_grid",
+    "currency_charset",
     "paid_passage_towns",
     "merchant_nodes",
     "save_nodes_count",

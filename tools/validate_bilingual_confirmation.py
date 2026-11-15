@@ -34,8 +34,8 @@ fixture_inventory:
     fixture[0x1e0000:0x1e0000+len(code)]=code;fixture[0x1dda8:0x1ddae]=bytes.fromhex('4ef9001e0000');fixture[0x18e:0x190]=md_checksum(fixture).to_bytes(2,'big')
     testrom=out/'ui-fixture.bin';testrom.write_bytes(fixture);results=[]
     for region,off in [('ntsc',489),('pal',491)]:
-        for lang in ['fr','en']:
-            presses=[(500,505,8)]+([(400,405,5)]if lang=='en'else[])
+        for lang in ['fr','en','es']:
+            presses=[(500,505,8)]+([(400,405,5)]if lang=='en'else[(400,405,5),(450,455,5)]if lang=='es'else[])
             for row in csv.DictReader((ROOT/f'testkit/routes/md_{region}.csv').open()):
                 lo,hi,mask=(int(row[k])for k in ['start','end','mask'])
                 if lo>2800:break
@@ -46,8 +46,9 @@ fixture_inventory:
                 nonlocal seen
                 if f!=4100:return
                 sms=bytes(r[(0x8b1c+i)^1]for i in range(16384));source=(ROOT/('input/english.sms'if lang=='en'else'input/original.sms')).read_bytes()
-                assert sms[0x3c36:0x3c3c]==source[0x614e:0x6154],(region,lang,'game',int.from_bytes(r[0x74c:0x74e],'little'),'helper',int.from_bytes(r[0xe4cc:0xe4ce],'little'),sms[0x3c36:0x3c3c].hex())
-                assert sms[0x3c76:0x3c7c]==source[0x6154:0x615a]
+                expected=source[0x614e:0x615a] if lang!='es' else bytes.fromhex('cb18cc18ff18cd18ce18ff18')
+                assert sms[0x3c36:0x3c3c]==expected[:6],(region,lang,'game',int.from_bytes(r[0x74c:0x74e],'little'),'helper',int.from_bytes(r[0xe4cc:0xe4ce],'little'),sms[0x3c36:0x3c3c].hex())
+                assert sms[0x3c76:0x3c7c]==expected[6:]
                 if lang=='en':
                     assert int.from_bytes(r[0xe4cc:0xe4ce],'little')==1
                     for y,bits in enumerate(source[0xc7c6+14*8:0xc7c6+15*8]):
@@ -57,7 +58,7 @@ fixture_inventory:
             folder=out/(region+'-'+lang);run(testrom,4500,folder,{4100},presses,skip_intro=False,ram_observer=observe,
                 core_options={'genesis_plus_gx_region_detect':'pal'if region=='pal'else'auto'})
             assert seen
-            results.append(dict(passed=True,region=region,language=lang,official_confirmation_words=True,fifth_english_glyph_checked=lang=='en'))
+            results.append(dict(passed=True,region=region,language=lang,official_confirmation_words=lang!='es',translated_spanish_words=lang=='es',fifth_english_glyph_checked=lang=='en'))
     result=dict(passed=True,md_sha256=hashlib.sha256(raw).hexdigest(),fixture_rom_sha256=hashlib.sha256(fixture).hexdigest(),cases=results,
                 scope='Explicit UI fixture: inventory action temporarily calls the actual existing minigame confirmation. Native language dispatch, words and fifth English glyph are executed and read back; no RAM font injection. This fixture ROM is not published as the playable game and is not a natural minigame-access or gameplay-completion proof.')
     (out/'report.json').write_text(json.dumps(result,indent=2)+'\n',newline='\n');print(json.dumps(result),flush=True)

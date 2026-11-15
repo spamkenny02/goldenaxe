@@ -14,7 +14,7 @@ static void apply_pointers(void){
  /* The exactV328 boot allocates only the1280-byte DMA queue before this.
   * Own this small block through SGDK so the game's DMA buffer cannot reuse it. */
  if((u32)dst!=0xe0ffe9d4UL){W(0xffe4ca)=0x80;for(;;);}
- for(i=0;i<language_pointer_count;i++)dst[i]=language_pointer_pairs[i*2+(LANGUAGE?1:0)];
+ for(i=0;i<language_pointer_count;i++)dst[i]=language_pointer_pairs[i*3+LANGUAGE];
 }
 static void reg(u16 n,u16 v){W(0xc00004)=0x8000|(n<<8)|v;}
 static void address(u16 v){L(0xc00004)=0x40000000UL|((u32)(v&0x3fff)<<16)|(v>>14);}
@@ -35,20 +35,21 @@ static u16 pad(void){
 /* Native 4bpp flag tiles: no external bitmap or extra heap allocation. */
 static u16 flag_pixel(u16 which,u16 x,u16 y){
  int d1,d2;
- if(!which)return x<21?5:x<43?6:7;
- d1=(int)x*5-(int)y*8;d2=(int)(63-x)*5-(int)y*8;
+ if(!which)return x<16?5:x<32?6:7;
+ if(which==2)return y<8||y>=24?7:8;
+ d1=(int)x*2-(int)y*3;d2=(int)(47-x)*2-(int)y*3;
  if(d1<0)d1=-d1;if(d2<0)d2=-d2;
- if((x>=28&&x<36)||(y>=18&&y<22))return 7;
- if((x>=25&&x<39)||(y>=15&&y<25))return 6;
- if(d1<12||d2<12)return 7;
- if(d1<32||d2<32)return 6;
+ if((x>=21&&x<27)||(y>=14&&y<18))return 7;
+ if((x>=19&&x<29)||(y>=12&&y<20))return 6;
+ if(d1<4||d2<4)return 7;
+ if(d1<12||d2<12)return 6;
  return 5;
 }
 static void flag_patterns(void){
  u16 which,ty,tx,y,x,tone,part,edge;u32 pixels;
- for(which=0;which<2;which++){
-  address((1200+which*40)*32);
-  for(ty=0;ty<5;ty++)for(tx=0;tx<8;tx++)for(y=0;y<8;y++){
+ for(which=0;which<3;which++){
+  address((1200+which*24)*32);
+  for(ty=0;ty<4;ty++)for(tx=0;tx<6;tx++)for(y=0;y<8;y++){
    pixels=0;for(x=0;x<8;x++)pixels=(pixels<<4)|flag_pixel(which,tx*8+x,ty*8+y);
    L(0xc00000)=pixels;
   }
@@ -65,12 +66,12 @@ static void flag_patterns(void){
 }
 static void choices(void){
  u16 which,x,y,left,t;
- for(which=0;which<2;which++){
-  left=which?18:4;t=1120+(LANGUAGE==which?8:0);
-  for(x=1;x<9;x++){cell(left+x,12,t+1);cell(left+x,19,t+6);}
-  for(y=1;y<7;y++){cell(left,12+y,t+3);cell(left+9,12+y,t+4);}
-  cell(left,12,t);cell(left+9,12,t+2);cell(left,19,t+5);cell(left+9,19,t+7);
-  for(y=0;y<5;y++)for(x=0;x<8;x++)cell(left+1+x,13+y,1200+which*40+y*8+x);
+ for(which=0;which<3;which++){
+  left=2+which*10;t=1120+(LANGUAGE==which?8:0);
+  for(x=1;x<7;x++){cell(left+x,12,t+1);cell(left+x,19,t+6);}
+  for(y=1;y<7;y++){cell(left,12+y,t+3);cell(left+7,12+y,t+4);}
+  cell(left,12,t);cell(left+7,12,t+2);cell(left,19,t+5);cell(left+7,19,t+7);
+  for(y=0;y<4;y++)for(x=0;x<6;x++)cell(left+1+x,14+y,1200+which*24+y*6+x);
  }
 }
 void language_boot(void){
@@ -83,16 +84,17 @@ void language_boot(void){
  }}
  address(1100*32);for(y=0;y<8;y++)L(0xc00000)=0x11111111UL;
  for(y=0;y<8;y++)L(0xc00000)=0x44444444UL;
- color(0,0);color(1,0x200);color(2,0xccc);color(3,0x6ae);color(4,0x644);color(5,0xa00);color(6,0xeee);color(7,0x00c);flag_patterns();
+ color(0,0);color(1,0x200);color(2,0xccc);color(3,0x6ae);color(4,0x644);color(5,0xa00);color(6,0xeee);color(7,0x00c);color(8,0x0ce);flag_patterns();
  rect(0,0,32,28,0);rect(2,3,28,23,1100);
  for(x=1;x<31;x++){text(x,2,"-",1);text(x,26,"-",1);}
  for(y=3;y<26;y++){text(1,y,"|",1);text(30,y,"|",1);}
  text(1,2,"+",1);text(30,2,"+",1);text(1,26,"+",1);text(30,26,"+",1);
- text(7,5,"GOLDEN AXE WARRIOR",1);text(7,9,"LANGUE / LANGUAGE",0);
+ text(7,5,"GOLDEN AXE WARRIOR",1);text(4,9,"LANGUE / LANGUAGE / IDIOMA",0);
  text(4,23,"<  >   +   A / START",0);LANGUAGE=0;choices();reg(1,0x74);
  W(0xffe4ca)=1;previous=pad();
  for(;;){blank();now=pad();pressed=now&~previous;previous=now;
-  if(pressed&15){LANGUAGE^=1;choices();}
+  if(pressed&5){LANGUAGE=LANGUAGE?LANGUAGE-1:2;choices();}
+  else if(pressed&10){LANGUAGE=LANGUAGE==2?0:LANGUAGE+1;choices();}
   if(pressed&0xf0)break;
  }
  while(pad())blank();
@@ -102,7 +104,7 @@ void language_boot(void){
 }
 void language_minigame_extra(void){
  u16 x,y;u32 pixels;volatile u8*sms=(volatile u8*)0xff8b1c;volatile u32*patterns=(volatile u32*)0xff4b1a;
- if(!LANGUAGE)return;
+ if(LANGUAGE!=1)return;
  /* Original English YES/NO has5 glyphs; the existing native path loads4.
   * Install the O at source tile207 / MD tile223, then run that path unchanged. */
  address(223*32);

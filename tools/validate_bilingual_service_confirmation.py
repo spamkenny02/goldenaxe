@@ -32,8 +32,8 @@ fixture_inventory:
     fixture[0x1e0000:0x1e0000+len(code)]=code;fixture[0x1dda8:0x1ddae]=bytes.fromhex('4ef9001e0000');fixture[0x18e:0x190]=md_checksum(fixture).to_bytes(2,'big')
     testrom=out/'ui-fixture.bin';testrom.write_bytes(fixture);results=[]
     for region,off in [('ntsc',489),('pal',491)]:
-        for lang in ['fr','en']:
-            presses=[(500,505,8)]+([(400,405,5)]if lang=='en'else[])
+        for lang in ['fr','en','es']:
+            presses=[(500,505,8)]+([(400,405,5)]if lang=='en'else[(400,405,5),(450,455,5)]if lang=='es'else[])
             for row in csv.DictReader((ROOT/f'testkit/routes/md_{region}.csv').open()):
                 lo,hi,mask=(int(row[k])for k in ['start','end','mask'])
                 if lo>2800:break
@@ -48,7 +48,7 @@ fixture_inventory:
                 if f==5400:
                     assert w(0xde5a)==2,(region,lang,f,'Yes not accepted',w(0xde5a))
                     return
-                first='YES' if lang=='en' else 'OUI';second='NO ' if lang=='en' else 'NON'
+                first='YES' if lang=='en' else 'SI ' if lang=='es' else 'OUI';second='NON' if lang=='fr' else 'NO '
                 charset=bytes(range(65,91))+b'&.,?!_'+b'^'*30+b'0123456789'+b'^'*4+b'- '
                 for at,text in [(0x3c36,first),(0x3c76,second)]:
                     # NO's trailing cell keeps the empty frame tile, not a text space.

@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "md_sha256": "1969714be9341688c0dd446b8e973f6415f4bb8a1e7ffa3195326ef21ddb701b",
+  "bytes": 2097152,
+  "checksum": "A632",
+  "version": 332,
+  "languages": [
+    "fr",
+    "en",
+    "es"
+  ],
+  "spanish_source_language": "English official SMS resources",
+  "spanish_official_translation": false,
+  "spanish_catalog_entries": 189,
+  "spanish_source_files": {
+    "translations.json": "4f6d04e17a3a8d61d0424130a424101af39bfa4976ba2640b00666029a99a98a",
+    "cinematics.json": "92c970cf5961667af572519251d55912976afcd00e97e053cef5ce61bc820636",
+    "manifest.json": "2c732d7774041fe38c2fecb089335c4ca382f73c6a99a0a43f656766c2535db4",
+    "spanish_data.c": "29bed96c7f8e7450c1b99416c1feab3399101b2eeca9184d84da5b76d8f1fe12"
+  },
+  "checks": {
+    "build": {
+      "passed": true,
+      "file": "build.json",
+      "sha256": "dca50466efb2fa847c8e21ee70edda150e10557a9a62299a977b95b7d6cca085"
+    },
+    "source-build": {
+      "passed": true,
+      "file": "source-build.json",
+      "sha256": "f40e0193cb0738fd12054c78a9ae390146f9567e7e223b8dd2c368b500997cd5"
+    },
+    "selector-ui": {
+      "passed": true,
+      "file": "selector-ui.json",
+      "sha256": "8bd4c96542cdfcaaa5e86f59b3f3ece9e1ea67a0eaf146eb1e597e823b550859"
+    },
+    "service-confirmation": {
+      "passed": true,
+      "file": "service-confirmation.json",
+      "sha256": "adc06a597ca1114f451a9e74766915e9923ebe7e3ef133b347e8136c67942629"
+    },
+    "minigame-confirmation": {
+      "passed": true,
+      "file": "minigame-confirmation.json",
+      "sha256": "43a1bf94e9cb9f1b2974b45618a1d44044ba507278bd038eab2d7db17a69e0cb"
+    },
+    "all-spanish-texts": {
+      "passed": true,
+      "file": "all-spanish-texts.json",
+      "sha256": "186e0e3eae4c249831bb8c9f48a6c099bc90ab2c61686bbb3b01bfeda45356d5"
+    },
+    "presentation": {
+      "passed": true,
+      "file": "presentation.json",
+      "sha256": "4d4c489c37959b0239b32ed28baad070c4e4caf81138d77aa17a3ab09269ac8d"
+    },
+    "modal-assets": {
+      "passed": true,
+      "file": "modal-assets.json",
+      "sha256": "52dd968a03a016563317289da493dcd5d795845a27ba00bbc401f86bb4beeee2"
+    },
+    "continue-es": {
+      "passed": true,
+      "file": "continue-es.json",
+      "sha256": "20ec4c66459e81d91df73c4587d96c05f406eb1bd4c2e32465d00fbfc487a31f"
+    },
+    "konami-es": {
+      "passed": true,
+      "file": "konami-es.json",
+      "sha256": "803f629830398e34b671cbaf858df04ee99a1ed4e050a78aa77ca282ac342712"
+    },
+    "planes-es": {
+      "passed": true,
+      "file": "planes-es.json",
+      "sha256": "ad183030071d09b027251d818eea6dea2aa3e9b067ff4b89602ac2708529816e"
+    },
+    "campaign-ntsc-fr": {
+      "passed": true,
+      "file": "campaign-ntsc-fr.json",
+      "sha256": "29104fb785a6ce731e7ad4a2295780c155c4e1d6fab2ac88910d46edcf2a3036"
+    },
+    "campaign-pal-fr": {
+      "passed": true,
+      "file": "campaign-pal-fr.json",
+      "sha256": "2a87e468b65f30cac91db6c81fd2295a656bc26ca69301068021253ffb107ab5"
+    },
+    "prefix-en": {
+      "passed": true,
+      "file": "prefix-en.json",
+      "sha256": "5bc8f70bb33aa0a44449753bb3103b3eee44ddfc9ec5ad2f9621b6102fdb7898"
+    },
+    "prefix-es": {
+      "passed": true,
+      "file": "prefix-es.json",
+      "sha256": "a2b35a5a885d2632ee543eb969f5908f718b7d543ec8fd7b3aeb09456eacbe6b"
+    }
+  },
+  "sram_format_unchanged": true,
+  "french_complete_campaign_regions": [
+    "ntsc",
+    "pal"
+  ],
+  "english_prefix_crystals": 4,
+  "spanish_prefix_crystals": 4,
+  "spanish_complete_campaign_validated": false,
+  "hardware_validated": false,
+  "scope": "Spanish authored translation plus three-language selector. All 189 catalog entries return through the actual proportional-dialogue renderer in a separate UI-fixture ROM. Intro/inventory controller checks PAL/NTSC; confirmations, Continue, Konami, margins, death-menu and credit-parser fixtures pass. French recorded campaigns reach ending PAL/NTSC. English/Spanish real prefixes reach four crystals. Does not certify every NPC condition, every acquired-item layout, complete English/Spanish campaigns, scrolling-credit video or physical-console operation."
+}
