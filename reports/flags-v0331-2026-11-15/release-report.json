@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "md_sha256": "070fa1a7841b45ac20110ccad49a72c6615abe01b17d813c6364ba5ec63ffb70",
+  "bytes": 2097152,
+  "checksum": "7F4B",
+  "checks": {
+    "selector-ui": {
+      "passed": true,
+      "file": "selector-ui.json",
+      "sha256": "5c40d37ca93d19b38783cfff526cca2dc720eb998373895516f25573e7361b94"
+    },
+    "confirmation": {
+      "passed": true,
+      "file": "confirmation.json",
+      "sha256": "108a37ba2e6ac27fd72b6738628e17f94d73a3ce9fc8b0d9bd83b8fa027436c8"
+    },
+    "source-build": {
+      "passed": true,
+      "file": "source-build.json",
+      "sha256": "5d8c4473e98feeb873df566932acdf8e32857cefab0706ba714f7fade2d21084"
+    }
+  },
+  "visual_inspection": [
+    "French flag selected",
+    "British flag selected"
+  ],
+  "sram_format_unchanged": true,
+  "full_campaign_rerun": false,
+  "hardware_validated": false,
+  "scope": "Graphical language selector only. Both selections visually checked; real controller/UI/SRAM checks PAL/NTSC and separate save-confirmation fixture pass. Full source rebuild matches published ROM. No new complete campaign or hardware certification."
+}

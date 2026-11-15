@@ -1,3 +1,14 @@
+# V331 — sélection par drapeaux
+
+`BUILD_BILINGUAL.ps1` produit `dist/gaw-megadrive-v0331.bin`, toujours 2 Mo.
+SHA-256 : `070fa1a7841b45ac20110ccad49a72c6615abe01b17d813c6364ba5ec63ffb70`.
+Les drapeaux et les cadres sont dessinés par le 68000 dans
+`megadrive/overlays/language_menu.c`, sans ressource externe ni allocation
+supplémentaire. Les procédures de compilation et de débogage ci-dessous
+restent applicables ; la livraison courante est V331.
+
+---
+
 # V330 — correction de YES/NO
 
 `BUILD_BILINGUAL.ps1` produit désormais `dist/gaw-megadrive-v0330.bin`.

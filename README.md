@@ -3,6 +3,12 @@
 Reconstruction de la ROM Master System fournie, puis portage de sa logique
 Z80 en code natif 68000 avec SGDK. La fidélité précède les améliorations.
 
+**V331 — sélection graphique de langue, 15 novembre 2026.**
+Deux drapeaux, français et britannique, remplacent les choix textuels.
+Un cadre doré indique la sélection. Directions pour choisir, A ou Start pour
+valider. Toujours 2 Mo, français par défaut, sauvegardes inchangées.
+[Contrôles V331](reports/flags-v0331-2026-11-15/README.md).
+
 **V330 — correction de YES/NO, 15 novembre 2026.**
 La confirmation anglaise affichait « OES » : le premier caractère avait été
 préchargé par le compilateur depuis la chaîne française. Il affiche désormais
@@ -17,8 +23,8 @@ Les textes anglais proviennent de la ROM Master System officielle fournie.
 La ROM reste à **2 Mo** et le format des sauvegardes est conservé.
 
 [Compiler et déboguer](BUILD_AND_DEBUG.md) · [Détails et limites de validation V329](reports/bilingual-v0329-2026-11-15/README.md).
-Utiliser **BUILD_BILINGUAL.ps1** pour la V330 ; **BUILD_FINAL.ps1** reconstruit
-la V328 française, validée sur le flashkit de l'utilisateur. La V330 attend
+Utiliser **BUILD_BILINGUAL.ps1** pour la V331 ; **BUILD_FINAL.ps1** reconstruit
+la V328 française, validée sur le flashkit de l'utilisateur. La V331 attend
 encore sa confirmation sur console. Les campagnes françaises PAL/NTSC sont
 rejouées ; la campagne anglaise complète reste à valider, car les durées des
 dialogues désynchronisent les anciennes entrées enregistrées en français.
@@ -31,14 +37,14 @@ Il distingue données extraites, règles du modèle et interactions rejouées ;
 la couverture de tous les PNJ et de toutes les quêtes secondaires reste ouverte.
 
 <!-- ROM-RELEASE:START -->
-**Version courante : v0330 — 2048 Kio.**
+**Version courante : v0331 — 2048 Kio.**
 
-[Télécharger la ROM v0330](versions/v0330-bb338e9d/gaw-megadrive-v0330.bin) · [Toutes les versions](versions/README.md)
+[Télécharger la ROM v0331](versions/v0331-070fa1a7/gaw-megadrive-v0331.bin) · [Toutes les versions](versions/README.md)
 
 Version de développement ; contrôles ciblés réussis, écarts visuels et validation complète encore ouverts.
 
-SHA-256 : `bb338e9d9cd4d775e2222530734720df2faa6c50848986e0ee3045d960196284`
-Checksum Mega Drive : `7509`
+SHA-256 : `070fa1a7841b45ac20110ccad49a72c6615abe01b17d813c6364ba5ec63ffb70`
+Checksum Mega Drive : `7F4B`
 <!-- ROM-RELEASE:END -->
 
 **V328 — noms de sauvegarde et bordures corrigés, toujours 2 Mo.** Les marqueurs
@@ -51,7 +57,7 @@ le 13 novembre 2026**, pour le démarrage, les noms de sauvegarde et les bordure
 [Confirmation matérielle](reports/clean-presentation-v0328-2026-11-13/HARDWARE_ACCEPTANCE.json).
 La V327 démarre sur le
 matériel utilisateur, mais présente les défauts d'affichage documentés.
-Les alias à la racine sont désormais en V330.
+Les alias à la racine sont désormais en V331.
 [Explications, captures et preuves](reports/clean-presentation-v0328-2026-11-13/README.md).
 
 **V327 — diagnostic après analyse de la vidéo console, 2 Mo.** La V326

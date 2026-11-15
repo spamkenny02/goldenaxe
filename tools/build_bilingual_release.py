@@ -1,4 +1,4 @@
-"""Rebuild V330 from native sources, then verify the immutable release hash."""
+"""Rebuild V331 from native sources, then verify the immutable release hash."""
 import argparse
 import hashlib
 import json
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-EXPECTED='bb338e9d9cd4d775e2222530734720df2faa6c50848986e0ee3045d960196284'
+EXPECTED='070fa1a7841b45ac20110ccad49a72c6615abe01b17d813c6364ba5ec63ffb70'
 
 
 def main():
@@ -21,7 +21,7 @@ def main():
             subprocess.run([sys.executable,str(ROOT/'tools'/script),*args],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,check=True)
     data=(out/'bilingual/candidate.bin').read_bytes();digest=hashlib.sha256(data).hexdigest()
     assert digest==EXPECTED and len(data)==2097152
-    (out/'gaw-megadrive-v0330.bin').write_bytes(data)
+    (out/'gaw-megadrive-v0331.bin').write_bytes(data)
     report=dict(passed=True,md_sha256=digest,bytes=len(data),source_build=True,prebuilt_game_rom_used=False,
                 chain=['native V328 rebuilt from sources','official English resources and language selector'],
                 english_source_sha256=hashlib.sha256((ROOT/'input/english.sms').read_bytes()).hexdigest())
