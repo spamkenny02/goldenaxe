@@ -19,6 +19,7 @@ with csvpath.open(newline='') as stream:
   if guard!=-1 and not a.without_assistance:
    address,width=(0x305,1) if route['system']=='sms' else (0x2b1a,2)
    writes.extend((f+offset,address,guard.to_bytes(width,'big')) for f in range(first,last+1))
+if rom_entry.get('language_selector'):presses.append((500,505,8)) # Recorded routes use French.
 last={};ending_seen=False;final_ram=None;guard_frames_checked=0
 def observe(frame,raw):
  global ending_seen,final_ram,guard_frames_checked
@@ -48,6 +49,6 @@ if complete and route.get('full_campaign') and route['system']=='sms' and not a.
  passed=passed and hashlib.sha256(final_ram).hexdigest()==route['expected_final_ram_sha256']
  pixels=Image.open(a.out/f'frame_{end:05d}.png').convert('RGB').tobytes()
  passed=passed and hashlib.sha256(pixels).hexdigest()==route['expected_final_pixels_sha256']
-report=dict(route=a.route,rom_sha256=digest,core_sha256=hashlib.sha256(a.core.read_bytes()).hexdigest(),frames=end,virtual_frames=virtual_end,startup_frame_offset=offset,full_route_executed=complete,ending_seen=ending_seen,expected_final_passed=passed,final=last,approach_writes=len(writes),boss_assistance=False,sram_imports=0,feedback_input_reads=False,guard_frames_checked=guard_frames_checked,scope='Recorded libretro route replay. Full SMS NTSC campaign and SMS intro-only routes are distinct. Reaching the ending does not certify every NPC/quest, PAL, paired graphics/audio or hardware fidelity.')
+report=dict(language=rom_entry.get('route_language'),route=a.route,rom_sha256=digest,core_sha256=hashlib.sha256(a.core.read_bytes()).hexdigest(),frames=end,virtual_frames=virtual_end,startup_frame_offset=offset,full_route_executed=complete,ending_seen=ending_seen,expected_final_passed=passed,final=last,approach_writes=len(writes),boss_assistance=False,sram_imports=0,feedback_input_reads=False,guard_frames_checked=guard_frames_checked,scope='Recorded libretro route replay. Full SMS NTSC campaign and SMS intro-only routes are distinct. Reaching the ending does not certify every NPC/quest, PAL, paired graphics/audio or hardware fidelity.')
 (a.out/'result.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report),flush=True)
 if passed is False:raise SystemExit(1)

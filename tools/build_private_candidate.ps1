@@ -23,11 +23,19 @@ try {
     # Windows PowerShell represents native stderr warnings as ErrorRecords.
     # The compiler exit code determines success; warnings stay in the log.
     $ErrorActionPreference = 'Continue'
-    & "$sdkPath/bin/sh.exe" -c 'export PATH="$3/bin:$PATH"; make -f "$1/makefile.gen" "GDK=$1" "JAVA=$2" -j2' build $sdkPath $Java $sdkUnix *> build.log
+    $makeTarget = if ([IO.Path]::GetFileName($Java) -eq "none") { "out/release/rom.out out/release/symbol.txt" } else { "" }
+    & "$sdkPath/bin/sh.exe" -c 'export PATH="$3/bin:$PATH"; make -f "$1/makefile.gen" "GDK=$1" "JAVA=$2" $4 -j2' build $sdkPath $Java $sdkUnix $makeTarget *> build.log
     $buildExit = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     if ($buildExit -ne 0) { throw 'Private SGDK build failed; inspect build.log' }
     $candidateRomPath = Join-Path $candidateRoot 'out/release/rom.bin'
+    if ([IO.Path]::GetFileName($Java) -eq 'none') {
+        & "$sdkPath/bin/objcopy.exe" -O binary out/release/rom.out out/release/rom.bin
+        if ($LASTEXITCODE -ne 0) { throw 'objcopy failed' }
+        & python "$PSScriptRoot/package_native_rom.py" $candidateRomPath --padding-byte $PaddingByte
+        if ($LASTEXITCODE -ne 0) { throw 'Native ROM packaging failed' }
+        return
+    }
     $candidateCompiledLength = (Get-Item -LiteralPath $candidateRomPath).Length
     if ($candidateCompiledLength -gt 2097152) { throw 'Private ROM exceeds the 2 MiB cartridge' }
     & $Java -jar "$sdkPath/bin/sizebnd.jar" out/release/rom.bin -sizealign 2097152

@@ -1,3 +1,55 @@
+# V329 — français / anglais, compilation et débogage
+
+La V329 ajoute les textes anglais officiels à la V328. Taille : 2 097 152 octets.
+SHA-256 : `5a9383622b810d2b25de371fee5ddeb3d56424c6c7e0123d0397fb742307e899`.
+Après le splash : directions pour choisir la langue, A ou Start pour confirmer.
+Le choix dure jusqu'au Reset et ne modifie pas le format SRAM.
+
+## Recompiler la V329
+
+Avec le même SGDK au commit indiqué ci-dessous, Windows x64 et Python :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File BUILD_BILINGUAL.ps1 -Sgdk C:/dev/sgdk -Python C:/chemin/python.exe
+```
+
+Java est facultatif pour cette commande : l'alignement historique de la ROM
+est reproduit en Python et contrôlé par les SHA-256 de chaque version intermédiaire.
+La chaîne recompile le moteur et tous les overlays depuis les sources, puis
+les ressources anglaises déjà extraites dans `megadrive/languages/en` et le
+sélecteur dans `megadrive/overlays/language_menu.c`. Aucun binaire de jeu
+précompilé n'est utilisé par cette chaîne complète.
+Sorties : `dist/gaw-megadrive-v0329.bin`, rapport, symboles et ELF du moteur,
+du sélecteur et du Konami. Le script refuse une empreinte différente de la V329.
+Les deux ROMs SMS sources sont dans `input` ; leurs empreintes figurent dans
+le manifeste anglais. Les adaptations de l'interface native sont documentées
+séparément des textes officiels.
+
+Pour reconstruire rapidement seulement la couche bilingue sur la V328 archivée :
+
+```powershell
+python tools/build_bilingual_candidate.py --out validation/mon-build-bilingue --sdk-bin C:/dev/sgdk/bin
+```
+
+Pour rejouer les campagnes françaises de la V329, le lecteur portable choisit
+le français et confirme le sélecteur automatiquement :
+
+```powershell
+python -m pip install -r testkit/requirements.txt
+python testkit/replay_libretro.py --rom gaw-megadrive.bin --route md_ntsc --out validation/v329-run-ntsc
+python testkit/replay_libretro.py --rom gaw-megadrive.bin --route md_pal --out validation/v329-run-pal
+```
+
+Les routes sont françaises. Elles ne constituent pas une route complète anglaise.
+Pour les contrôles ciblés anglais et les commandes de validation, voir le
+[rapport V329](reports/bilingual-v0329-2026-11-15/README.md).
+Les adresses du moteur sont conservées ; les symboles de la couche bilingue
+s'ajoutent dans `dist/language.out`. Langue : octet CPU `0xFFE4C8` (0 FR, 1 EN).
+Ne pas appliquer aveuglément les anciennes entrées BizHawk : il faut franchir
+le sélecteur et tenir compte du décalage de démarrage supplémentaire.
+
+---
+
 # V328 — compilation et débogage après clôture
 
 Le projet est clôturé à la demande de l'utilisateur le 13 novembre 2026.

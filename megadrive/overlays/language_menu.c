@@ -1,0 +1,80 @@
+/* Session language in the existing reserved32-byte area, never in SRAM. */
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned long u32;
+#define B(a) (*(volatile u8*)(a))
+#define W(a) (*(volatile u16*)(a))
+#define L(a) (*(volatile u32*)(a))
+#define LANGUAGE B(0xffe4c8)
+#include "konami_font.inc"
+extern const u8 EN_minigame_confirm_font[];
+extern const u32 language_pointer_pairs[],language_pointer_count;
+static void apply_pointers(void){
+ volatile u32*dst;u16 i;
+ ((void(*)(void))0x31816)(); /* MEM_pack after the default font was freed. */
+ dst=((volatile u32*(*)(u16))0x3189e)((u16)language_pointer_count*4);
+ /* The exactV328 boot allocates only the1280-byte DMA queue before this.
+  * Own this small block through SGDK so the game's DMA buffer cannot reuse it. */
+ if((u32)dst!=0xe0ffe9d4UL){W(0xffe4ca)=0x80;for(;;);}
+ for(i=0;i<language_pointer_count;i++)dst[i]=language_pointer_pairs[i*2+(LANGUAGE?1:0)];
+}
+static void reg(u16 n,u16 v){W(0xc00004)=0x8000|(n<<8)|v;}
+static void address(u16 v){L(0xc00004)=0x40000000UL|((u32)(v&0x3fff)<<16)|(v>>14);}
+static void color(u16 n,u16 v){L(0xc00004)=0xc0000000UL|((u32)(n*2)<<16);W(0xc00000)=v;}
+static void cell(u16 x,u16 y,u16 t){address(0xe000+y*128+x*2);W(0xc00000)=t;}
+static void text(u16 x,u16 y,const char*s,u16 tone){while(*s&&x<32)cell(x++,y,700+tone*100+(u8)*s++-32);}
+static void rect(u16 x,u16 y,u16 width,u16 height,u16 t){u16 a,b;for(b=0;b<height;b++){address(0xe000+(y+b)*128+x*2);for(a=0;a<width;a++)W(0xc00000)=t;}}
+static void blank(void){while(W(0xc00004)&8);while(!(W(0xc00004)&8));}
+static u16 pad(void){
+ u16 hi,lo;
+ B(0xa10009)=0x40;B(0xa10003)=0x40;
+ __asm__ volatile("nop\n\tnop");hi=(~B(0xa10003))&63;
+ B(0xa10003)=0;
+ __asm__ volatile("nop\n\tnop");lo=(~B(0xa10003))&0x30;
+ B(0xa10003)=0x40;
+ return hi|(lo<<2); /* UDLRBC plus A/Start in bits6/7. */
+}
+static void choices(void){
+ rect(4,12,24,3,1100+(LANGUAGE==0));rect(4,17,24,3,1100+(LANGUAGE==1));
+ text(8,13,"FRANCAIS",LANGUAGE==0?1:0);text(8,18,"ENGLISH",LANGUAGE==1?1:0);
+ text(5,13,LANGUAGE==0?">":" ",1);text(5,18,LANGUAGE==1?">":" ",1);
+}
+void language_boot(void){
+ u16 c,y,x,t,previous,now,pressed;u32 pixels;
+ ((void(*)(void))0x3271c)(); /* Same real VDP reset as acceptedV328. */
+ reg(1,0x34);reg(12,0);reg(15,2);
+ for(t=0;t<2;t++){address((700+t*100)*32);for(c=0;c<96;c++)for(y=0;y<8;y++){
+  pixels=0;for(x=0;x<8;x++)pixels=(pixels<<4)|((font[c*8+y]&(128>>x))?t+2:0);
+  L(0xc00000)=pixels;
+ }}
+ address(1100*32);for(y=0;y<8;y++)L(0xc00000)=0x11111111UL;
+ for(y=0;y<8;y++)L(0xc00000)=0x44444444UL;
+ color(0,0);color(1,0x200);color(2,0xccc);color(3,0x6ae);color(4,0x620);
+ rect(0,0,32,28,0);rect(2,3,28,23,1100);
+ for(x=1;x<31;x++){text(x,2,"-",1);text(x,26,"-",1);}
+ for(y=3;y<26;y++){text(1,y,"|",1);text(30,y,"|",1);}
+ text(1,2,"+",1);text(30,2,"+",1);text(1,26,"+",1);text(30,26,"+",1);
+ text(7,5,"GOLDEN AXE WARRIOR",1);text(7,9,"LANGUE / LANGUAGE",0);
+ text(6,23,"UP/DOWN - A/START",0);LANGUAGE=0;choices();reg(1,0x74);
+ W(0xffe4ca)=1;previous=pad();
+ for(;;){blank();now=pad();pressed=now&~previous;previous=now;
+  if(pressed&15){LANGUAGE^=1;choices();}
+  if(pressed&0xf0)break;
+ }
+ while(pad())blank();
+ reg(1,0x34);while(!(W(0xc00004)&0x200));
+ /* Clear every menu tile/map; game margins must never retain menu patterns. */
+ ((void(*)(void))0x3271c)();apply_pointers();W(0xffe4ca)=2;
+}
+void language_minigame_extra(void){
+ u16 x,y;u32 pixels;volatile u8*sms=(volatile u8*)0xff8b1c;volatile u32*patterns=(volatile u32*)0xff4b1a;
+ if(!LANGUAGE)return;
+ /* Original English YES/NO has5 glyphs; the existing native path loads4.
+  * Install the O at source tile207 / MD tile223, then run that path unchanged. */
+ address(223*32);
+ for(y=0;y<8;y++){
+  u8 bits=EN_minigame_confirm_font[32+y];pixels=0;
+  for(x=0;x<8;x++)pixels=(pixels<<4)|(1+((bits>>(7-x))&1)*2);
+  sms[207*32+y*4]=255;sms[207*32+y*4+1]=bits;sms[207*32+y*4+2]=sms[207*32+y*4+3]=0;
+  patterns[207*8+y]=pixels;L(0xc00000)=pixels;
+ }
+ W(0xffe4cc)++;
+}

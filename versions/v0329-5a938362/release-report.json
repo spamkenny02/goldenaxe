@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "md_sha256": "5a9383622b810d2b25de371fee5ddeb3d56424c6c7e0123d0397fb742307e899",
+  "bytes": 2097152,
+  "checksum": "9605",
+  "version": 329,
+  "development": true,
+  "checks": {
+    "build": {
+      "passed": true,
+      "file": "build.json",
+      "sha256": "a5abc59127a99244b4faa3ecf651814beb34472ee5e6f30645a2b3601a6ecc99"
+    },
+    "source-build": {
+      "passed": true,
+      "file": "source-build.json",
+      "sha256": "651dd0284560223807cc2b3e41f2d27ebf1e9965656aed990757127ab0f13e9c"
+    },
+    "selector-ui": {
+      "passed": true,
+      "file": "selector-ui.json",
+      "sha256": "567b3859fbba3c44810cca78bb7bb3891568ad277e170125d15e4a0bd104354d"
+    },
+    "confirmation": {
+      "passed": true,
+      "file": "confirmation.json",
+      "sha256": "c644fa84c928b3c41ebb61860f12a6aef4b763baa69d112f271d238f6c0578a9"
+    },
+    "continue-fr": {
+      "passed": true,
+      "file": "continue-fr.json",
+      "sha256": "5a5090bad327646507313ed8274f5d621484a4a2376f5eeb2a7fb78883d301b2"
+    },
+    "continue-en": {
+      "passed": true,
+      "file": "continue-en.json",
+      "sha256": "5a5090bad327646507313ed8274f5d621484a4a2376f5eeb2a7fb78883d301b2"
+    },
+    "konami-fr": {
+      "passed": true,
+      "file": "konami-fr.json",
+      "sha256": "1409d7c0124e9c07498be57030e7e2edeb18b3c78829323ea8b403318faa9a34"
+    },
+    "konami-en": {
+      "passed": true,
+      "file": "konami-en.json",
+      "sha256": "a5684e32cc6c5f83f602234d0896fb36a088f64b0089b2aee03f86c2f34843c8"
+    },
+    "planes-fr": {
+      "passed": true,
+      "file": "planes-fr.json",
+      "sha256": "06eefd43c9ef69d432f9c9b1a18fc81764c29adaea9a8ca2fba0d35eb4e091f9"
+    },
+    "planes-en": {
+      "passed": true,
+      "file": "planes-en.json",
+      "sha256": "06eefd43c9ef69d432f9c9b1a18fc81764c29adaea9a8ca2fba0d35eb4e091f9"
+    },
+    "campaign-ntsc-fr": {
+      "passed": true,
+      "file": "campaign-ntsc-fr.json",
+      "sha256": "7d9e7db1191641af9e0ed8e46029b8e1e763b707ecd15f4258a12dc132d05d59"
+    },
+    "campaign-pal-fr": {
+      "passed": true,
+      "file": "campaign-pal-fr.json",
+      "sha256": "64e577950e0d42ac42867fce04155f8a772f6ae43e39bada6c29ae8fd97d58fa"
+    },
+    "english-prefix": {
+      "passed": true,
+      "file": "english-prefix.json",
+      "sha256": "bc45f22972ea021cbf40e815f7ab8f892168567eb2224a53a0d6047d3c8d2ffe"
+    }
+  },
+  "french_complete_campaign_regions": [
+    "ntsc",
+    "pal"
+  ],
+  "english_complete_campaign_validated": false,
+  "english_prefix_crystals": 4,
+  "hardware_validated": false,
+  "sram_format_unchanged": true,
+  "selection": "After splash/voice; French default; arrows then A/Start; until reset",
+  "scope": "Scoped bilingual software validation. Official English source assets; native UI translated separately. French complete recorded campaigns passed with declared approach guard, not all NPCs. English prefix and targeted UI/Continue/Konami/confirmation/margins tested. Full English campaign and physical-console V329 remain unvalidated."
+}

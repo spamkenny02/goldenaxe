@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "md_sha256": "5a9383622b810d2b25de371fee5ddeb3d56424c6c7e0123d0397fb742307e899",
+  "fixture_rom_sha256": "4c5fe2c429d6a6ab11c99a05bf500d32c3329ef56b08b254203f21659db05e7a",
+  "cases": [
+    {
+      "passed": true,
+      "region": "ntsc",
+      "language": "fr",
+      "official_confirmation_words": true,
+      "fifth_english_glyph_checked": false
+    },
+    {
+      "passed": true,
+      "region": "ntsc",
+      "language": "en",
+      "official_confirmation_words": true,
+      "fifth_english_glyph_checked": true
+    },
+    {
+      "passed": true,
+      "region": "pal",
+      "language": "fr",
+      "official_confirmation_words": true,
+      "fifth_english_glyph_checked": false
+    },
+    {
+      "passed": true,
+      "region": "pal",
+      "language": "en",
+      "official_confirmation_words": true,
+      "fifth_english_glyph_checked": true
+    }
+  ],
+  "scope": "Explicit UI fixture: inventory action temporarily calls the actual existing minigame confirmation. Native language dispatch, words and fifth English glyph are executed and read back; no RAM font injection. This fixture ROM is not published as the playable game and is not a natural minigame-access or gameplay-completion proof."
+}

@@ -3,11 +3,18 @@
 Reconstruction de la ROM Master System fournie, puis portage de sa logique
 Z80 en code natif 68000 avec SGDK. La fidélité précède les améliorations.
 
-**Projet clôturé le 13 novembre 2026 à la demande de l'utilisateur — V328.**
-[Recompiler la ROM finale et rejouer les runs de débogage](BUILD_AND_DEBUG.md).
-La commande de livraison est `BUILD_FINAL.ps1` ; les procédures historiques
-plus bas décrivent aussi d'anciennes versions. Aucune nouvelle ROM n'est créée
-pour la clôture.
+**V329 — choix français / anglais officiel, ajouté le 15 novembre 2026.**
+Après le splash et la voix, choisir **FRANCAIS** ou **ENGLISH** avec les directions,
+puis A ou Start. Français par défaut ; Reset permet de changer de langue.
+Les textes anglais proviennent de la ROM Master System officielle fournie.
+La ROM reste à **2 Mo** et le format des sauvegardes est conservé.
+
+[Compiler et déboguer](BUILD_AND_DEBUG.md) · [Détails et limites de validation V329](reports/bilingual-v0329-2026-11-15/README.md).
+Utiliser **BUILD_BILINGUAL.ps1** pour la V329 ; **BUILD_FINAL.ps1** reconstruit
+la V328 française, validée sur le flashkit de l'utilisateur. La V329 attend
+encore sa confirmation sur console. Les campagnes françaises PAL/NTSC sont
+rejouées ; la campagne anglaise complète reste à valider, car les durées des
+dialogues désynchronisent les anciennes entrées enregistrées en français.
 
 Le [dossier de référence du jeu, daté du 11 novembre 2026](reports/gaw-reference-2026-11-11/RAPPORT_COMPLET_JEU.md)
 analyse le guide GameFAQs fourni et le recoupe avec les données de la ROM.
@@ -17,14 +24,14 @@ Il distingue données extraites, règles du modèle et interactions rejouées ;
 la couverture de tous les PNJ et de toutes les quêtes secondaires reste ouverte.
 
 <!-- ROM-RELEASE:START -->
-**Version courante : v0328 — 2048 Kio.**
+**Version courante : v0329 — 2048 Kio.**
 
-[Télécharger la ROM v0328](versions/v0328-368c003f/gaw-megadrive-v0328.bin) · [Toutes les versions](versions/README.md)
+[Télécharger la ROM v0329](versions/v0329-5a938362/gaw-megadrive-v0329.bin) · [Toutes les versions](versions/README.md)
 
 Version de développement ; contrôles ciblés réussis, écarts visuels et validation complète encore ouverts.
 
-SHA-256 : `368c003f92e0860336c919005ec19f0ae620d6876b4bca8f436f83e682b59dcc`
-Checksum Mega Drive : `44F2`
+SHA-256 : `5a9383622b810d2b25de371fee5ddeb3d56424c6c7e0123d0397fb742307e899`
+Checksum Mega Drive : `9605`
 <!-- ROM-RELEASE:END -->
 
 **V328 — noms de sauvegarde et bordures corrigés, toujours 2 Mo.** Les marqueurs
@@ -37,7 +44,7 @@ le 13 novembre 2026**, pour le démarrage, les noms de sauvegarde et les bordure
 [Confirmation matérielle](reports/clean-presentation-v0328-2026-11-13/HARDWARE_ACCEPTANCE.json).
 La V327 démarre sur le
 matériel utilisateur, mais présente les défauts d'affichage documentés.
-Les alias à la racine sont maintenant en V328.
+Les alias à la racine sont désormais en V329.
 [Explications, captures et preuves](reports/clean-presentation-v0328-2026-11-13/README.md).
 
 **V327 — diagnostic après analyse de la vidéo console, 2 Mo.** La V326

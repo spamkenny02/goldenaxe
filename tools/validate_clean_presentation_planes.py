@@ -12,6 +12,7 @@ from validate_playable_sprite_limit import symbols
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--rom', required=True)
+    p.add_argument('--language',choices=['fr','en'])
     p.add_argument('--out', required=True)
     p.add_argument('--offset-ntsc', required=True, type=int)
     p.add_argument('--offset-pal', required=True, type=int)
@@ -32,6 +33,7 @@ def main():
             presses = [(200,220,0), (920,935,0), (1000,1010,5), (1050,1065,8),
                        (1250,1260,4), (1300,1310,8)]
             presses = [(lo+off, hi+off, b) for lo,hi,b in presses]
+            if a.language:presses.extend([(500,505,8)]+([(400,405,5)]if a.language=='en'else[]))
             seen = False
 
             def observe(f, ram):
@@ -71,6 +73,7 @@ def main():
             presses.extend((lo+off,hi+off,b) for b in range(16) if mask&(1<<b))
             if guard != -1:
                 writes.extend((f+off,sy['hero_hurt'],guard.to_bytes(2,'big')) for f in range(lo,min(hi,8000)+1))
+        if a.language:presses.extend([(500,505,8)]+([(400,405,5)]if a.language=='en'else[]))
         folder = out / (region+'-game')
         frames = {n+off for n in [2700,4000,6000,8000]}
         run(rom, 8000+off, folder, frames, presses, skip_intro=False, ram_writes=writes,
