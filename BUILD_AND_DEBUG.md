@@ -1,3 +1,21 @@
+# V330 — correction de YES/NO
+
+`BUILD_BILINGUAL.ps1` produit désormais `dist/gaw-megadrive-v0330.bin`.
+SHA-256 : `bb338e9d9cd4d775e2222530734720df2faa6c50848986e0ee3045d960196284`.
+La procédure V329 ci-dessous reste applicable ; la livraison actuelle est V330.
+Le correctif porte sur le premier caractère préchargé de la confirmation commune.
+Pour le reproduire et tester le texte, la sélection et l'acceptation :
+
+```powershell
+python tools/validate_bilingual_service_confirmation.py --rom gaw-megadrive.bin --out validation/test-confirmation-v330 --sdk-bin C:/dev/sgdk/bin
+```
+
+Ce test utilise une ROM de test distincte qui appelle le vrai service de sauvegarde.
+Il ne remplace pas un parcours naturel jusqu'au PNJ. Voir le
+[rapport V330](reports/confirmation-v0330-2026-11-15/README.md).
+
+---
+
 # V329 — français / anglais, compilation et débogage
 
 La V329 ajoute les textes anglais officiels à la V328. Taille : 2 097 152 octets.

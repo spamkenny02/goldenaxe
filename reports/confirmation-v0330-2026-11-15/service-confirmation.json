@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "md_sha256": "bb338e9d9cd4d775e2222530734720df2faa6c50848986e0ee3045d960196284",
+  "fixture_rom_sha256": "9f6eccb07564cafb0d8a8091df5c75cd1ed3682a89577a627c3a45e9d1dccbdd",
+  "cases": [
+    {
+      "passed": true,
+      "region": "ntsc",
+      "language": "fr",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "ntsc",
+      "language": "en",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "pal",
+      "language": "fr",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    },
+    {
+      "passed": true,
+      "region": "pal",
+      "language": "en",
+      "save_service_words_checked": true,
+      "no_then_yes_navigation": true,
+      "yes_accepted": true
+    }
+  ],
+  "scope": "UI fixture ROM calls the actual save service from the inventory action. Original font setup, shared confirmation, Down/Up selection and Yes acceptance execute normally. Not a natural walk to the NPC; no RAM font or tilemap injection."
+}

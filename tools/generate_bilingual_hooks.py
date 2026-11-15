@@ -93,6 +93,9 @@ def main():
     for h in hooks:
         if h['address'] in [0x2c6c8,0x2cbb8]:
             h['replacements']=[dict(byte_offset=2,symbol='EN_minigame_confirm_font',offset=32,name='minigame_confirm_font_end')]
+    # LTO cached the initial O from OUI in D1; localize it as well as the string.
+    code=raw[0x24d2e:0x24d36];assert code.hex()=='327c3c363609724f'
+    hooks.append(dict(address=0x24d2e,before=code.hex(),english_bytes='327c3c3636097259',function='save_confirm_yes_no',asm='localized cached first confirmation character O to Y'))
     # JEU NO. becomes GAME NO. with the same number byte and buffer length.
     for at,newchar in [(0x25380,'G'),(0x25386,'A'),(0x2538c,'M'),(0x25392,'E'),(0x25398,' '),(0x2539e,'N'),(0x253a4,'O'),(0x253aa,'.')]:
         code=raw[at:at+6];assert code[:2]==bytes.fromhex('1d7c')

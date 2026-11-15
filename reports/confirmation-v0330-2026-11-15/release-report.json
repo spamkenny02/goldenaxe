@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "md_sha256": "bb338e9d9cd4d775e2222530734720df2faa6c50848986e0ee3045d960196284",
+  "bytes": 2097152,
+  "checksum": "7509",
+  "checks": {
+    "service-confirmation": {
+      "passed": true,
+      "file": "service-confirmation.json",
+      "sha256": "41ff5e7fed44525296c288e0a85394bc37ac98ab26d14ae3aa158dcec7a3c375"
+    },
+    "minigame-confirmation": {
+      "passed": true,
+      "file": "minigame-confirmation.json",
+      "sha256": "484ccbe76f5691736a98b87b17b97aff7ca9c30dd5c8574b74564277a7b98a49"
+    },
+    "selector-ui": {
+      "passed": true,
+      "file": "selector-ui.json",
+      "sha256": "6a84c263a7ed908dafff5b9a5428ff2fd64276dfc9c847799a5c5ecea32d8954"
+    },
+    "continue-fr": {
+      "passed": true,
+      "file": "continue-fr.json",
+      "sha256": "bb25480383ef44a6ebccec6c0adc08694780d181b34c2075e80ab75622beab60"
+    },
+    "continue-en": {
+      "passed": true,
+      "file": "continue-en.json",
+      "sha256": "bb25480383ef44a6ebccec6c0adc08694780d181b34c2075e80ab75622beab60"
+    },
+    "source-build": {
+      "passed": true,
+      "file": "source-build.json",
+      "sha256": "567c9f30318ac7c424f23e8e4ec8bfd11f95ebc40584c0cd600e6dd7fd1179a8"
+    }
+  },
+  "changed_bytes_from_v329": 51,
+  "allowed_change_ranges": [
+    [
+      398,
+      400
+    ],
+    [
+      150830,
+      150838
+    ],
+    [
+      1346886,
+      1346928
+    ]
+  ],
+  "regression_reproduced_on_v329": true,
+  "old_english_words_hex": "be08b408c208",
+  "new_english_words_hex": "c808b408c208",
+  "full_campaign_rerun": false,
+  "hardware_validated": false,
+  "scope": "Targeted correction of cached first character in common save/healer/teacher confirmation. Actual save service exercised through a separate UI-fixture ROM, both languages and regions; navigation and Yes acceptance verified. No claim of natural NPC access, new full campaign or hardware validation."
+}
