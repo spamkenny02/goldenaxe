@@ -42,7 +42,7 @@ def main():
     script = out / 'overlay.ld'
     script.write_text('ENTRY(gameover_selection_hook)\nSECTIONS { .text 0x1e1000 : { *entry.o(.text) *(.text*) *(.rodata*) } /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }\n', newline='\n')
     subprocess.run([str(sdk/'as.exe'), '-m68000', str(src/'gameover_fr_entry.s'), '-o', str(entry)], check=True)
-    subprocess.run([str(sdk/'gcc.exe'), '-m68000', '-Os', '-ffreestanding', '-fno-builtin', '-fno-common',
+    subprocess.run([str(sdk/'gcc.exe'), '-B'+str(sdk)+'/', '-m68000', '-Os', '-ffreestanding', '-fno-builtin', '-fno-common',
                     '-fomit-frame-pointer', '-fno-pic', '-fno-unwind-tables', '-c', str(src/'gameover_fr.c'), '-o', str(obj)], check=True)
     subprocess.run([str(sdk/'ld.exe'), '-T', str(script), '-o', str(elf), str(entry), str(obj)], check=True)
     subprocess.run([str(sdk/'objcopy.exe'), '-O', 'binary', str(elf), str(binary)], check=True)

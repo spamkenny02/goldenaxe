@@ -110,6 +110,29 @@ def case(raw, sdk, folder, region, lang, fixed, confirm=None):
         core=ROOT/'testkit/runtime/genesis_plus_gx_libretro.dll',skip_intro=False,ram_observer=observe,
         core_options={'genesis_plus_gx_region_detect':'pal' if region=='pal' else 'auto'})
     assert len(seen)==len(FRAMES),(region,lang,'missing frame')
+    # The libretro capture contains physical VRAM, not just the SMS/MD
+    # software tilemap. Independently check every rendered panel word.
+    width,left=(13,10) if fixed and lang=='fr' else (11,11)
+    for f in FRAMES:
+        capture=folder/'run'
+        ram=(capture/f'ram_{f:05d}.bin').read_bytes()
+        vram=(capture/f'vram_{f:05d}.bin').read_bytes()
+        plane_a=int.from_bytes(ram[0x4508:0x450a],'little')
+        plane_b=int.from_bytes(ram[0x450e:0x4510],'little')
+        shift=int.from_bytes(ram[0x4510:0x4512],'little')
+        expected=[]
+        bg_expected=[]
+        for y in range(6):
+            offset=2*(((9+y)<<shift)+left)
+            for x in range(width):
+                md_at=0x451a+2*((7+y)*32+left+x)
+                md=int.from_bytes(ram[md_at:md_at+2],'little')
+                v=vram[plane_a+offset+2*x:plane_a+offset+2*x+2]
+                expected.append((v,md))
+                bg=vram[plane_b+offset+2*x:plane_b+offset+2*x+2]
+                bg_expected.append((bg,0x6001))
+        assert any(all(v==word.to_bytes(2,order) for v,word in expected+bg_expected)
+                   for order in ('little','big')),(lang,region,f,'physical VRAM mismatch',expected[:5],bg_expected[:5])
     if confirm is not None: assert result==int(confirm),(region,lang,'confirm result',result)
     print(json.dumps(dict(region=region,language=lang,fixed=fixed,width=13 if fixed and lang=='fr' else 11,
                           selection_confirmed=result,frames=list(seen))),flush=True)
@@ -137,7 +160,7 @@ def main():
             assert actual==expected,(region,lang,'localized frame differs from reference')
             cases.append(dict(region=region,language=lang,unchanged=True,frame_width=11,cursor_up_down=True))
     report=dict(passed=True,md_sha256=hashlib.sha256(raw).hexdigest(),cases=cases,
-                scope='Native death menu invoked by test-only inventory fixture; SMS and MD shadow tile words checked, cursor and confirmation tested. Not a natural death or hardware validation.')
+                scope='Native death menu invoked by test-only inventory fixture; SMS, MD shadow, and physical VRAM tile words checked, cursor and confirmation tested. Not a natural death or hardware validation.')
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n',newline='\n')
     print(json.dumps(report),flush=True)
 
