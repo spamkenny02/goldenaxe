@@ -94,6 +94,20 @@ jobs:
         run: |
           python tools/validate_gameover_fr.py --base validation/price-fix-build/candidate.bin --rom validation/gameover-fix-build/candidate.bin --out validation/gameover-fix-tests --sdk-bin "$env:SGDK_ROOT/bin"
           if ($LASTEXITCODE -ne 0) { throw 'Death menu regression failed' }
+      - name: Prepare verified corrected ROM for download
+        shell: pwsh
+        run: |
+          $src = 'validation/gameover-fix-build/candidate.bin'
+          $sha = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha -ne '430dec6dce3d2b97d553cb4d54ba0955f05286d111cb21dc7cc8b592fdc863e2') { throw "Unexpected corrected ROM SHA-256: $sha" }
+          Copy-Item -LiteralPath $src -Destination 'dist/gaw-megadrive-v0332-corrigee.bin'
+      - name: Make corrected ROM available for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaw-megadrive-v0332-corrigee
+          path: dist/gaw-megadrive-v0332-corrigee.bin
+          if-no-files-found: error
+          retention-days: 14
       - name: Show build diagnostics on failure
         if: failure()
         shell: pwsh
