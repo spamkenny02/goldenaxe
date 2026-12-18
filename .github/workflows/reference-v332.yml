@@ -84,6 +84,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Test dependencies failed' }
           python tools/validate_merchant_price_format.py --base dist/gaw-megadrive-v0332.bin --rom validation/price-fix-build/candidate.bin --out validation/price-fix-tests --sdk-bin "$env:SGDK_ROOT/bin"
           if ($LASTEXITCODE -ne 0) { throw 'Merchant price regression failed' }
+      - name: Inspect death menu layout and publication
+        shell: pwsh
+        run: |
+          $objdump = Join-Path $env:SGDK_ROOT 'bin/objdump.exe'
+          & $objdump -d --start-address=0x12a00 --stop-address=0x1399a dist/base-rom.out
+          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
+          & $objdump -d --start-address=0x38de8 --stop-address=0x38f50 dist/base-rom.out
+          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
+          & $objdump -d --start-address=0x40876 --stop-address=0x40b38 dist/base-rom.out
+          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
+          & $objdump -d --start-address=0x40b38 --stop-address=0x40cd0 dist/base-rom.out
+          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
+          & $objdump -d --start-address=0x410f4 --stop-address=0x412aa dist/base-rom.out
+          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
       - name: Show build diagnostics on failure
         if: failure()
         shell: pwsh
