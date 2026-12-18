@@ -26,6 +26,7 @@ jobs:
             megadrive
             tools
             input
+            testkit
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -71,6 +72,11 @@ jobs:
           if ($header -ne 'A632') { throw "Unexpected header checksum: $header" }
           Get-Content -LiteralPath dist/source-build-report.json
           "Verified V332: $($rom.Length) bytes, SHA-256 $sha, checksum $header" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY
+      - name: Inspect merchant renderer in reference ELF
+        shell: pwsh
+        run: |
+          & (Join-Path $env:SGDK_ROOT 'bin/objdump.exe') -d --start-address=0x2a87a --stop-address=0x2ba70 dist/base-rom.out
+          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
       - name: Show build diagnostics on failure
         if: failure()
         shell: pwsh
