@@ -72,11 +72,18 @@ jobs:
           if ($header -ne 'A632') { throw "Unexpected header checksum: $header" }
           Get-Content -LiteralPath dist/source-build-report.json
           "Verified V332: $($rom.Length) bytes, SHA-256 $sha, checksum $header" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY
-      - name: Inspect merchant renderer in reference ELF
+      - name: Build isolated merchant price correction
         shell: pwsh
         run: |
-          & (Join-Path $env:SGDK_ROOT 'bin/objdump.exe') -d --start-address=0x2a87a --stop-address=0x2ba70 dist/base-rom.out
-          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
+          python tools/build_merchant_price_candidate.py --base dist/gaw-megadrive-v0332.bin --out validation/price-fix-build --sdk-bin "$env:SGDK_ROOT/bin"
+          if ($LASTEXITCODE -ne 0) { throw 'Merchant price candidate build failed' }
+      - name: Test prices in the actual native merchant menu
+        shell: pwsh
+        run: |
+          python -m pip install -r testkit/requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Test dependencies failed' }
+          python tools/validate_merchant_price_format.py --base dist/gaw-megadrive-v0332.bin --rom validation/price-fix-build/candidate.bin --out validation/price-fix-tests --sdk-bin "$env:SGDK_ROOT/bin"
+          if ($LASTEXITCODE -ne 0) { throw 'Merchant price regression failed' }
       - name: Show build diagnostics on failure
         if: failure()
         shell: pwsh
