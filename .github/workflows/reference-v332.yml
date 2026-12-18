@@ -1,0 +1,83 @@
+name: V332 reference build
+
+on:
+  push:
+    branches:
+      - ci-build-v332
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v332-reference-build
+  cancel-in-progress: false
+
+jobs:
+  reference:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Checkout project sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            megadrive
+            tools
+            input
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+          architecture: x64
+      - name: Prepare pinned SGDK toolchain
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = Join-Path $env:RUNNER_TEMP 'sgdk'
+          New-Item -ItemType Directory -Path $sdk -Force | Out-Null
+          git -C $sdk init
+          if ($LASTEXITCODE -ne 0) { throw 'git init failed' }
+          git -C $sdk config core.autocrlf false
+          git -C $sdk remote add origin https://github.com/Stephane-D/SGDK.git
+          git -C $sdk fetch --depth=1 origin ee6870a6010b1e341ca36078f581a68a26c9a543
+          if ($LASTEXITCODE -ne 0) { throw 'SGDK fetch failed' }
+          git -C $sdk checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'SGDK checkout failed' }
+          $actual = git -C $sdk rev-parse HEAD
+          if ($actual -ne 'ee6870a6010b1e341ca36078f581a68a26c9a543') { throw 'Unexpected SGDK revision' }
+          & (Join-Path $sdk 'bin/gcc.exe') --version
+          if ($LASTEXITCODE -ne 0) { throw 'SGDK compiler unavailable' }
+          "SGDK_ROOT=$sdk" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run existing reproducible source-build script
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path validation -Force | Out-Null
+          $python = (Get-Command python.exe).Source
+          & $python --version
+          & .\BUILD_BILINGUAL.ps1 -Sgdk $env:SGDK_ROOT -Python $python -Java none
+          if ($LASTEXITCODE -ne 0) { throw 'Reference build failed' }
+      - name: Verify published V332 size and hash
+        shell: pwsh
+        run: |
+          $rom = Get-Item -LiteralPath dist/gaw-megadrive-v0332.bin
+          $sha = (Get-FileHash -LiteralPath $rom.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($rom.Length -ne 2097152) { throw "Unexpected size: $($rom.Length)" }
+          if ($sha -ne '1969714be9341688c0dd446b8e973f6415f4bb8a1e7ffa3195326ef21ddb701b') { throw "Unexpected SHA-256: $sha" }
+          $bytes = [IO.File]::ReadAllBytes($rom.FullName)
+          $header = '{0:X2}{1:X2}' -f $bytes[0x18e], $bytes[0x18f]
+          if ($header -ne 'A632') { throw "Unexpected header checksum: $header" }
+          Get-Content -LiteralPath dist/source-build-report.json
+          "Verified V332: $($rom.Length) bytes, SHA-256 $sha, checksum $header" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY
+      - name: Show build diagnostics on failure
+        if: failure()
+        shell: pwsh
+        run: |
+          if (Test-Path validation) {
+            Get-ChildItem validation -Recurse -Filter '*.log' -File | Select-Object -First 30 | ForEach-Object {
+              Write-Host "=== $($_.FullName) ==="
+              Get-Content -LiteralPath $_.FullName -Tail 100
+            }
+          }
