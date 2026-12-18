@@ -77,27 +77,23 @@ jobs:
         run: |
           python tools/build_merchant_price_candidate.py --base dist/gaw-megadrive-v0332.bin --out validation/price-fix-build --sdk-bin "$env:SGDK_ROOT/bin"
           if ($LASTEXITCODE -ne 0) { throw 'Merchant price candidate build failed' }
+      - name: Build combined French death menu and merchant corrections
+        shell: pwsh
+        run: |
+          python tools/build_gameover_fr_candidate.py --base validation/price-fix-build/candidate.bin --out validation/gameover-fix-build --sdk-bin "$env:SGDK_ROOT/bin"
+          if ($LASTEXITCODE -ne 0) { throw 'French death-menu build failed' }
       - name: Test prices in the actual native merchant menu
         shell: pwsh
         run: |
           python -m pip install -r testkit/requirements.txt
           if ($LASTEXITCODE -ne 0) { throw 'Test dependencies failed' }
-          python tools/validate_merchant_price_format.py --base dist/gaw-megadrive-v0332.bin --rom validation/price-fix-build/candidate.bin --out validation/price-fix-tests --sdk-bin "$env:SGDK_ROOT/bin"
+          python tools/validate_merchant_price_format.py --base dist/gaw-megadrive-v0332.bin --rom validation/gameover-fix-build/candidate.bin --out validation/price-fix-tests --sdk-bin "$env:SGDK_ROOT/bin"
           if ($LASTEXITCODE -ne 0) { throw 'Merchant price regression failed' }
-      - name: Inspect death menu layout and publication
+      - name: Test French death menu and unchanged EN/ES
         shell: pwsh
         run: |
-          $objdump = Join-Path $env:SGDK_ROOT 'bin/objdump.exe'
-          & $objdump -d --start-address=0x12a00 --stop-address=0x1399a dist/base-rom.out
-          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
-          & $objdump -d --start-address=0x38de8 --stop-address=0x38f50 dist/base-rom.out
-          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
-          & $objdump -d --start-address=0x40876 --stop-address=0x40b38 dist/base-rom.out
-          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
-          & $objdump -d --start-address=0x40b38 --stop-address=0x40cd0 dist/base-rom.out
-          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
-          & $objdump -d --start-address=0x410f4 --stop-address=0x412aa dist/base-rom.out
-          if ($LASTEXITCODE -ne 0) { throw 'objdump failed' }
+          python tools/validate_gameover_fr.py --base validation/price-fix-build/candidate.bin --rom validation/gameover-fix-build/candidate.bin --out validation/gameover-fix-tests --sdk-bin "$env:SGDK_ROOT/bin"
+          if ($LASTEXITCODE -ne 0) { throw 'Death menu regression failed' }
       - name: Show build diagnostics on failure
         if: failure()
         shell: pwsh
